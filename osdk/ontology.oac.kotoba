@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-crowdfunding-payout
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.crowdfundingcreatorpayout.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-crowdfunding-payout")
+  (:iri-base "https://itonami.cloud/ns/crowdfunding-creator-payout#")
+
+  (class :crowdfunding-creator-payout/PayoutCampaign
+    (:extends [:kotoba/Resource])
+    (:implements [:crowdfunding-creator-payout/DomainGovernedArtifact])
+    (:primary-key :crowdfunding-creator-payout/entityId)
+    (:required [:crowdfunding-creator-payout/entityId :crowdfunding-creator-payout/campaignName :crowdfunding-creator-payout/creatorId :crowdfunding-creator-payout/targetAmount :crowdfunding-creator-payout/currentPledged :crowdfunding-creator-payout/currencyCode :crowdfunding-creator-payout/launchedAt])
+    (:invariant "The advisor produces allocation proposals but holds no custodial authority and cannot unilaterally release funds.")
+    (:meaning "Computes what a creator is owed based on tranche schedules, fulfilment records, and holdback rules; never moves funds."))
+
+  (class :crowdfunding-creator-payout/PayoutTranche
+    (:extends [:kotoba/Resource])
+    (:implements [:crowdfunding-creator-payout/DomainGovernedArtifact])
+    (:primary-key :crowdfunding-creator-payout/entityId)
+    (:required [:crowdfunding-creator-payout/entityId :crowdfunding-creator-payout/trancheIndex :crowdfunding-creator-payout/amount :crowdfunding-creator-payout/gateCondition :crowdfunding-creator-payout/releasedAt :crowdfunding-creator-payout/isReleased :crowdfunding-creator-payout/holdbackPercent])
+    (:invariant "The governor never re-implements campaign rules from kotoba-lang/crowdfunding and never turns findings into a verdict.")
+    (:meaning "An independent actor that validates advisor outputs against domain rules and phase gates, maintaining the append-only audit ledger."))
+
+  (class :crowdfunding-creator-payout/FulfilmentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:crowdfunding-creator-payout/DomainGovernedArtifact])
+    (:primary-key :crowdfunding-creator-payout/entityId)
+    (:required [:crowdfunding-creator-payout/entityId :crowdfunding-creator-payout/rewardTierId :crowdfunding-creator-payout/backerCount :crowdfunding-creator-payout/shippedAt :crowdfunding-creator-payout/trackingProvided :crowdfunding-creator-payout/deliveryConfirmed])
+    (:invariant "Operations targeting a phase must be evaluated against the current phase's gate-facts snapshot; out-of-phase operations are rejected.")
+    (:meaning "A 0→3 lifecycle gate that constrains which payout operations are permissible at each stage of the campaign."))
+
+  (class :crowdfunding-creator-payout/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:crowdfunding-creator-payout/DomainGovernedArtifact])
+    (:primary-key :crowdfunding-creator-payout/entityId)
+    (:required [:crowdfunding-creator-payout/entityId :crowdfunding-creator-payout/actionType :crowdfunding-creator-payout/actorId :crowdfunding-creator-payout/recordedAt :crowdfunding-creator-payout/payloadHash :crowdfunding-creator-payout/phaseAtRecord])
+    (:invariant "Gate facts are always derived from records the actor actually holds, never asserted by an external proposal.")
+    (:meaning "Derived facts computed from store/gate-facts that determine whether a tranche's release condition is satisfied."))
+
+  (class :crowdfunding-creator-payout/PayoutPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:crowdfunding-creator-payout/DomainGovernedArtifact])
+    (:primary-key :crowdfunding-creator-payout/entityId)
+    (:required [:crowdfunding-creator-payout/entityId :crowdfunding-creator-payout/phaseNumber :crowdfunding-creator-payout/enteredAt :crowdfunding-creator-payout/isCurrent :crowdfunding-creator-payout/gateFactsSnapshot])
+    (:invariant "Entries are immutable once appended; each entry's payloadHash must be verifiable against the preceding entry to detect tampering.")
+    (:meaning "An append-only, hash-chained record of all payout decisions, gate evaluations, and governance actions."))
+
+  (class :crowdfunding-creator-payout/RefundReserve
+    (:extends [:kotoba/Resource])
+    (:implements [:crowdfunding-creator-payout/DomainGovernedArtifact])
+    (:primary-key :crowdfunding-creator-payout/entityId)
+    (:required [:crowdfunding-creator-payout/entityId :crowdfunding-creator-payout/reservedAmount :crowdfunding-creator-payout/releasedAmount :crowdfunding-creator-payout/refundClaimedAmount :crowdfunding-creator-payout/reserveExpiryAt :crowdfunding-creator-payout/isLocked])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A holdback account tracking funds reserved from creator payouts to cover potential refunds."))
+
+  (relation :crowdfunding-creator-payout/campaignHasTranches
+    (:from :crowdfunding-creator-payout/PayoutCampaign)
+    (:to :crowdfunding-creator-payout/PayoutTranche)
+    (:foreign-key :crowdfunding-creator-payout/entityId))
+
+  (relation :crowdfunding-creator-payout/trancheGatedByFulfilment
+    (:from :crowdfunding-creator-payout/PayoutTranche)
+    (:to :crowdfunding-creator-payout/FulfilmentRecord)
+    (:foreign-key :crowdfunding-creator-payout/entityId))
+
+  (relation :crowdfunding-creator-payout/campaignHasAuditEntries
+    (:from :crowdfunding-creator-payout/PayoutCampaign)
+    (:to :crowdfunding-creator-payout/AuditLedgerEntry)
+    (:foreign-key :crowdfunding-creator-payout/entityId))
+
+  (relation :crowdfunding-creator-payout/campaignHasPhases
+    (:from :crowdfunding-creator-payout/PayoutCampaign)
+    (:to :crowdfunding-creator-payout/PayoutPhase)
+    (:foreign-key :crowdfunding-creator-payout/entityId))
+
+  (relation :crowdfunding-creator-payout/campaignMaintainsReserve
+    (:from :crowdfunding-creator-payout/PayoutCampaign)
+    (:to :crowdfunding-creator-payout/RefundReserve)
+    (:foreign-key :crowdfunding-creator-payout/entityId))
+
+  (action :crowdfunding-creator-payout/evaluate-release-gate
+    (:target :crowdfunding-creator-payout/PayoutTranche)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Derives whether a tranche's gate condition is satisfied by evaluating current fulfilment records and phase state, producing an audit ledger entry."))
+
+  (action :crowdfunding-creator-payout/authorize-tranche-release
+    (:target :crowdfunding-creator-payout/PayoutTranche)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a tranche as authorised for release after its gate has been satisfied, recording the decision in the audit ledger."))
+
+  (action :crowdfunding-creator-payout/advance-phase-gate
+    (:target :crowdfunding-creator-payout/PayoutPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the campaign's payout lifecycle from one phase to the next (0→1→2→3), snapshotting gate-facts at entry."))
+
+  (action :crowdfunding-creator-payout/adjust-holdback-percent
+    (:target :crowdfunding-creator-payout/PayoutTranche)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Modifies the holdback percentage on a tranche to reflect updated refund risk assessment, appending the change to the audit ledger."))
+
+  (action :crowdfunding-creator-payout/claim-refund-from-reserve
+    (:target :crowdfunding-creator-payout/RefundReserve)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a backer refund claim against the campaign's refund reserve, reducing the reserved amount and appending to the audit ledger."))
+
+)
