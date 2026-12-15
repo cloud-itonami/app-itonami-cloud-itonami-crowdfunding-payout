@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-crowdfun-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiCrowdfundingPa",
+  "ontologySha256": "e7f04fa4194a6063587dcf895769b08c1cc78c79e0bf0d0a5a939dcd66d5a33b",
+  "ontologyMetadataSha256": "6434a140d234629948d0c4c3ee5ac54b4a8e4d127bf9c2bcaadc37c993ed87a8",
+  "sdkTreeSha256": "534fbe108e5bc633ddf136e58f0fed1a14a303dc58527a61125d734b03adbf49",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "458f81868d26e7edcfb85a66d1d3dbdb666e116ff75badfe5e4236d6ea8c4999"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a1a4cf8936841d7fd227a317079dbbbfb7f129b93f881bf64b3b636e531747c7"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "3ec37defb73d94c044e7d101e7e022d6c051f387c844f3d988f9a9407cd37728"
+    },
+    {
+      "path": "sdk/ontology/actions/adjustHoldbackPercent.ts",
+      "sha256": "7824c0f17e57b7f780b65794c39d80d9d3e88483711766b0b0a13ab901da40a0"
+    },
+    {
+      "path": "sdk/ontology/actions/advancePhaseGate.ts",
+      "sha256": "49c518f0d8a23a0073154bc31ac0a490505b4f33272ea61321d9ecb6ec23b884"
+    },
+    {
+      "path": "sdk/ontology/actions/authorizeTrancheRelease.ts",
+      "sha256": "d3bf5d0ed31d77bea3b2387dd92f30ca2d9e2f366a831d01a1de9159572042be"
+    },
+    {
+      "path": "sdk/ontology/actions/claimRefundFromReserve.ts",
+      "sha256": "29c198c5663fb7dd4dba1f246e4e442aef36e2efc2a129417d94247d851db364"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateReleaseGate.ts",
+      "sha256": "a17b1ac4660ecc86ee5c2490a8531c563f60789340db66ae5e770006531c2f96"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "881daa8ea1f17dfe145d8b3a30cc9810d1843b14604f210546021d874ca0a585"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "9a808a0b3cfec149e23131a545780ac88150b08d7bcba8f247e995a6ea2ed21a"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "6084c2fd97281021de487a9dcc1a7972edd2571d8ef724523612dac58e08e8e9"
+    },
+    {
+      "path": "sdk/ontology/objects/FulfilmentRecord.ts",
+      "sha256": "45de5d02a1643fd9f98df673242ecbab69a9b1f274e1a0c35517c118d1940c00"
+    },
+    {
+      "path": "sdk/ontology/objects/PayoutCampaign.ts",
+      "sha256": "1bb18687a3dab3f6abd5b43b1bf7e85986dc47ddff89149ff951e6d8769ed889"
+    },
+    {
+      "path": "sdk/ontology/objects/PayoutPhase.ts",
+      "sha256": "1ec4b00db0961453cc6c6b99e9a7ed17f3daeb7dd90fdb1ce70593fde141984a"
+    },
+    {
+      "path": "sdk/ontology/objects/PayoutTranche.ts",
+      "sha256": "25d61739430a61a9e9bab3a09f9250e0e6f70cc81ca4115c3095882067b6cb4a"
+    },
+    {
+      "path": "sdk/ontology/objects/RefundReserve.ts",
+      "sha256": "f43a89e165f46d5a9030a195b2ade2ff8b4b25b05a4fad2aa4826afcaa7ff467"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
